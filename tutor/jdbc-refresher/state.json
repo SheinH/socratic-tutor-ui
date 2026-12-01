@@ -1,0 +1,138 @@
+{
+  "topic": "SQL constraints (then JDBC)",
+  "session": "Day 1",
+  "phase": "teaching",
+  "target": 4,
+  "current": "check",
+  "stats": {
+    "asked": 3,
+    "correct": 2
+  },
+  "subskills": [
+    {
+      "id": "not-null",
+      "name": "NOT NULL",
+      "level": 2,
+      "note": "Knows it checks presence only, not the value",
+      "dueForReview": false
+    },
+    {
+      "id": "check",
+      "name": "CHECK",
+      "level": 2,
+      "note": "Wrote and applied age > 18 incl. boundary",
+      "dueForReview": false
+    },
+    {
+      "id": "unique",
+      "name": "UNIQUE",
+      "level": 1,
+      "note": "Matched by name only",
+      "dueForReview": false
+    },
+    {
+      "id": "default",
+      "name": "DEFAULT",
+      "level": 1,
+      "note": "Matched by name only",
+      "dueForReview": false
+    },
+    {
+      "id": "primary-foreign-key",
+      "name": "PRIMARY KEY & FOREIGN KEY",
+      "level": 1,
+      "note": "Matched both by description",
+      "dueForReview": false
+    },
+    {
+      "id": "choose-constraint",
+      "name": "Choosing the right constraint",
+      "level": 2,
+      "note": "Matched 5/5 rules to constraints",
+      "dueForReview": false
+    },
+    {
+      "id": "jdbc-driver-manager",
+      "name": "JDBC: DriverManager (class vs interface)",
+      "level": 0,
+      "note": "Parked for later; picked TRUE on quiz",
+      "dueForReview": false
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-30T04:08:30Z",
+      "subskill": "not-null",
+      "from": 0,
+      "to": 0,
+      "reason": "Quiz: chose NOT NULL to enforce age > 18"
+    },
+    {
+      "at": "2026-11-30T04:08:30Z",
+      "subskill": "jdbc-driver-manager",
+      "from": 0,
+      "to": 0,
+      "reason": "Quiz: called DriverManager an interface (TRUE)"
+    },
+    {
+      "at": "2026-11-30T04:28:40Z",
+      "subskill": "not-null",
+      "from": 0,
+      "to": 2,
+      "reason": "Diagnostic: classified all four inserts correctly"
+    },
+    {
+      "at": "2026-11-30T04:36:30Z",
+      "subskill": "choose-constraint",
+      "from": 0,
+      "to": 2,
+      "reason": "Diagnostic: matched 5/5 rules to constraints"
+    },
+    {
+      "at": "2026-11-30T04:36:30Z",
+      "subskill": "check",
+      "from": 0,
+      "to": 1,
+      "reason": "Picked CHECK for age rule and described it; no syntax"
+    },
+    {
+      "at": "2026-11-30T04:36:30Z",
+      "subskill": "unique",
+      "from": 0,
+      "to": 1,
+      "reason": "Matched UNIQUE to unique email"
+    },
+    {
+      "at": "2026-11-30T04:36:30Z",
+      "subskill": "default",
+      "from": 0,
+      "to": 1,
+      "reason": "Matched DEFAULT to fallback country"
+    },
+    {
+      "at": "2026-11-30T04:36:30Z",
+      "subskill": "primary-foreign-key",
+      "from": 0,
+      "to": 1,
+      "reason": "Matched PK and FK descriptions"
+    },
+    {
+      "at": "2026-11-30T17:32:45Z",
+      "subskill": "check",
+      "from": 1,
+      "to": 2,
+      "reason": "Wrote CHECK (age > 18), got 18 boundary, noted > vs >="
+    }
+  ],
+  "misconceptions": [
+    {
+      "text": "Chose NOT NULL to enforce a value range (age > 18)",
+      "resolved": true
+    },
+    {
+      "text": "May think DriverManager is an interface",
+      "resolved": false
+    }
+  ],
+  "updatedAt": "2026-11-30T17:32:59.364Z"
+}

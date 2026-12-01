@@ -1,0 +1,74 @@
+name: TutorPad
+options:
+  bundleIdPrefix: dev.tutorpad
+  deploymentTarget:
+    iOS: "26.5"
+packages:
+  SwiftMath:
+    url: https://github.com/mgriebling/SwiftMath
+    from: 1.7.0
+  KeychainAccess:
+    url: https://github.com/kishikawakatsumi/KeychainAccess
+    from: 4.2.2
+targets:
+  TutorPad:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      # MathLive (MIT, cortex-js) for the equation editor, bundled so it works offline.
+      - path: MathLive
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: SwiftMath
+      - package: KeychainAccess
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Tutor
+        UILaunchScreen: {}
+        NSCameraUsageDescription: Scan textbook pages and worksheets to build a lesson from them.
+        NSMicrophoneUsageDescription: Answer questions by speaking; your speech is sent to the transcription service.
+        NSPhotoLibraryUsageDescription: Choose photos of textbook pages and worksheets to build a lesson from them.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    postCompileScripts:
+      # Debug builds only: ship the API keys from .openrouter-key and .mistral-key inside the
+      # app, so a sideloaded iPad works without typing them. Release builds never contain them.
+      - name: Bundle API keys (Debug)
+        script: |
+          for NAME in openrouter-key mistral-key; do
+            OUT="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/$NAME"
+            if [ "$CONFIGURATION" = "Debug" ] && [ -s "$SRCROOT/.$NAME" ]; then
+              tr -d '[:space:]' < "$SRCROOT/.$NAME" > "$OUT"
+            else
+              rm -f "$OUT"
+            fi
+          done
+          # Speech input settings (endpoint=, deployment=, key= lines), copied as they are.
+          OUT="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/azure-speech"
+          if [ "$CONFIGURATION" = "Debug" ] && [ -s "$SRCROOT/.azure-speech" ]; then
+            cp "$SRCROOT/.azure-speech" "$OUT"
+          else
+            rm -f "$OUT"
+          fi
+        inputFiles: [$(SRCROOT)/.openrouter-key, $(SRCROOT)/.mistral-key, $(SRCROOT)/.azure-speech]
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/openrouter-key
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/mistral-key
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/azure-speech
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.tutorpad.TutorPad.JYM2RUS977
+        DEVELOPMENT_TEAM: JYM2RUS977
+        TARGETED_DEVICE_FAMILY: "2"
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

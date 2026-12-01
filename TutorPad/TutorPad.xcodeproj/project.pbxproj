@@ -1,0 +1,454 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D3AFC9A96EF1939D2F6C5E4 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9CD54973F1B272E28B43F6 /* Settings.swift */; };
+		1A0AD1DA5FB6417BA94DF5BA /* MathText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5240EA840928EF33EEF7FB /* MathText.swift */; };
+		3356644CAA7370BADEF12437 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39FA9F6A0473A492BEEBF99 /* Models.swift */; };
+		34E622BE56E4E3000351792F /* SwiftMath in Frameworks */ = {isa = PBXBuildFile; productRef = 60B31A963FD1A107A637DF07 /* SwiftMath */; };
+		3598A70E5F7AA2F7FEBE6E55 /* MathEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85419F958A5293623E0BAA9C /* MathEditor.swift */; };
+		36BA7C77B4595055A4C48EF1 /* OpenRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD96F143D27D99B6B65A15A /* OpenRouter.swift */; };
+		44618B1C22CEDEACE410AACC /* ProgressInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AE31571E4D15D259CC15712 /* ProgressInspector.swift */; };
+		4D89A05ABB0FA1909546EE60 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78038AC8F2E6A002220E8DE6 /* Store.swift */; };
+		545E50B27A825BED73520DA1 /* TutorPadApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC55FAB17DD343168D18D42A /* TutorPadApp.swift */; };
+		554E51DD73141A0C5119CFC0 /* ConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7552E18FB9134D78C080BBE /* ConversationView.swift */; };
+		5ABEFD02BA77FDF4EC554962 /* Speech.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0224DE513C6888CB75450C /* Speech.swift */; };
+		725028962860EF3F0F4FC197 /* MistralOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32E8E83063FE0EBE285EDF71 /* MistralOCR.swift */; };
+		76E8E1ECD3BF7D43313E49EC /* KeychainAccess in Frameworks */ = {isa = PBXBuildFile; productRef = 057D883F27266A1DB90DAA87 /* KeychainAccess */; };
+		9B9604DE620DBDAD1C5D706A /* MarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D22F1420528376470C3CCE7 /* MarkdownView.swift */; };
+		9E16E9CC31A8DE15BFB8E85F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA923A42F9FCB68405B5D314 /* ContentView.swift */; };
+		A372BC1FBE8F10492A3E0EF4 /* NewLessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B962D10CF208D65A69D59F50 /* NewLessonView.swift */; };
+		BAFDDB85B98D62398AE744AB /* Materials.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA0A5355F0CB850A0750E868 /* Materials.swift */; };
+		D6A084E19DD98C4996AF0CF4 /* TutorEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2549A53B2BE0442CBF62C497 /* TutorEngine.swift */; };
+		FC4F5674598AF6CF447FB357 /* MathLive in Resources */ = {isa = PBXBuildFile; fileRef = E9152E94F30E1946FF431740 /* MathLive */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2549A53B2BE0442CBF62C497 /* TutorEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorEngine.swift; sourceTree = "<group>"; };
+		32E8E83063FE0EBE285EDF71 /* MistralOCR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MistralOCR.swift; sourceTree = "<group>"; };
+		57355CA9367D159CD8EB4266 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6D22F1420528376470C3CCE7 /* MarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownView.swift; sourceTree = "<group>"; };
+		78038AC8F2E6A002220E8DE6 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		7AE31571E4D15D259CC15712 /* ProgressInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressInspector.swift; sourceTree = "<group>"; };
+		7D5240EA840928EF33EEF7FB /* MathText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MathText.swift; sourceTree = "<group>"; };
+		7E9CD54973F1B272E28B43F6 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		85419F958A5293623E0BAA9C /* MathEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MathEditor.swift; sourceTree = "<group>"; };
+		8D0224DE513C6888CB75450C /* Speech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speech.swift; sourceTree = "<group>"; };
+		B962D10CF208D65A69D59F50 /* NewLessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewLessonView.swift; sourceTree = "<group>"; };
+		BA923A42F9FCB68405B5D314 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BC55FAB17DD343168D18D42A /* TutorPadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorPadApp.swift; sourceTree = "<group>"; };
+		BFD96F143D27D99B6B65A15A /* OpenRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouter.swift; sourceTree = "<group>"; };
+		C2607672F2C181189E67954A /* TutorPad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TutorPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7552E18FB9134D78C080BBE /* ConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationView.swift; sourceTree = "<group>"; };
+		E9152E94F30E1946FF431740 /* MathLive */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MathLive; sourceTree = SOURCE_ROOT; };
+		EA0A5355F0CB850A0750E868 /* Materials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Materials.swift; sourceTree = "<group>"; };
+		F39FA9F6A0473A492BEEBF99 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		825E40E976D3492AA9A8674E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				34E622BE56E4E3000351792F /* SwiftMath in Frameworks */,
+				76E8E1ECD3BF7D43313E49EC /* KeychainAccess in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		638A2FA9CA5622596BE924A7 = {
+			isa = PBXGroup;
+			children = (
+				E9152E94F30E1946FF431740 /* MathLive */,
+				C4668595DB9551B191585B43 /* Sources */,
+				DC9EECE00590369D3D84D2C1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C4668595DB9551B191585B43 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				BA923A42F9FCB68405B5D314 /* ContentView.swift */,
+				E7552E18FB9134D78C080BBE /* ConversationView.swift */,
+				57355CA9367D159CD8EB4266 /* Info.plist */,
+				6D22F1420528376470C3CCE7 /* MarkdownView.swift */,
+				EA0A5355F0CB850A0750E868 /* Materials.swift */,
+				85419F958A5293623E0BAA9C /* MathEditor.swift */,
+				7D5240EA840928EF33EEF7FB /* MathText.swift */,
+				32E8E83063FE0EBE285EDF71 /* MistralOCR.swift */,
+				F39FA9F6A0473A492BEEBF99 /* Models.swift */,
+				B962D10CF208D65A69D59F50 /* NewLessonView.swift */,
+				BFD96F143D27D99B6B65A15A /* OpenRouter.swift */,
+				7AE31571E4D15D259CC15712 /* ProgressInspector.swift */,
+				7E9CD54973F1B272E28B43F6 /* Settings.swift */,
+				8D0224DE513C6888CB75450C /* Speech.swift */,
+				78038AC8F2E6A002220E8DE6 /* Store.swift */,
+				2549A53B2BE0442CBF62C497 /* TutorEngine.swift */,
+				BC55FAB17DD343168D18D42A /* TutorPadApp.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		DC9EECE00590369D3D84D2C1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C2607672F2C181189E67954A /* TutorPad.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		94BD7FBF4D3597983C8F245F /* TutorPad */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1835CDBA62DD288C02052C56 /* Build configuration list for PBXNativeTarget "TutorPad" */;
+			buildPhases = (
+				1B24A2EFEB105973AAE064A0 /* Sources */,
+				F80C84464AAFDE4C67E7C6AE /* Bundle API keys (Debug) */,
+				D585EACAA1869AB57B7E7DC3 /* Resources */,
+				825E40E976D3492AA9A8674E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TutorPad;
+			packageProductDependencies = (
+				60B31A963FD1A107A637DF07 /* SwiftMath */,
+				057D883F27266A1DB90DAA87 /* KeychainAccess */,
+			);
+			productName = TutorPad;
+			productReference = C2607672F2C181189E67954A /* TutorPad.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C7CDE3D4983D9ABCC7EC5038 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					94BD7FBF4D3597983C8F245F = {
+						DevelopmentTeam = JYM2RUS977;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 3691E475A5BC814AC1275E9C /* Build configuration list for PBXProject "TutorPad" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 638A2FA9CA5622596BE924A7;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5BAC6B67CCCD12074DAC7C44 /* XCRemoteSwiftPackageReference "KeychainAccess" */,
+				04E98E4A1B65D064A93F361A /* XCRemoteSwiftPackageReference "SwiftMath" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DC9EECE00590369D3D84D2C1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				94BD7FBF4D3597983C8F245F /* TutorPad */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D585EACAA1869AB57B7E7DC3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC4F5674598AF6CF447FB357 /* MathLive in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F80C84464AAFDE4C67E7C6AE /* Bundle API keys (Debug) */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.openrouter-key",
+				"$(SRCROOT)/.mistral-key",
+				"$(SRCROOT)/.azure-speech",
+			);
+			name = "Bundle API keys (Debug)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/openrouter-key",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/mistral-key",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/azure-speech",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "for NAME in openrouter-key mistral-key; do\n  OUT=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/$NAME\"\n  if [ \"$CONFIGURATION\" = \"Debug\" ] && [ -s \"$SRCROOT/.$NAME\" ]; then\n    tr -d '[:space:]' < \"$SRCROOT/.$NAME\" > \"$OUT\"\n  else\n    rm -f \"$OUT\"\n  fi\ndone\n# Speech input settings (endpoint=, deployment=, key= lines), copied as they are.\nOUT=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/azure-speech\"\nif [ \"$CONFIGURATION\" = \"Debug\" ] && [ -s \"$SRCROOT/.azure-speech\" ]; then\n  cp \"$SRCROOT/.azure-speech\" \"$OUT\"\nelse\n  rm -f \"$OUT\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1B24A2EFEB105973AAE064A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E16E9CC31A8DE15BFB8E85F /* ContentView.swift in Sources */,
+				554E51DD73141A0C5119CFC0 /* ConversationView.swift in Sources */,
+				9B9604DE620DBDAD1C5D706A /* MarkdownView.swift in Sources */,
+				BAFDDB85B98D62398AE744AB /* Materials.swift in Sources */,
+				3598A70E5F7AA2F7FEBE6E55 /* MathEditor.swift in Sources */,
+				1A0AD1DA5FB6417BA94DF5BA /* MathText.swift in Sources */,
+				725028962860EF3F0F4FC197 /* MistralOCR.swift in Sources */,
+				3356644CAA7370BADEF12437 /* Models.swift in Sources */,
+				A372BC1FBE8F10492A3E0EF4 /* NewLessonView.swift in Sources */,
+				36BA7C77B4595055A4C48EF1 /* OpenRouter.swift in Sources */,
+				44618B1C22CEDEACE410AACC /* ProgressInspector.swift in Sources */,
+				0D3AFC9A96EF1939D2F6C5E4 /* Settings.swift in Sources */,
+				5ABEFD02BA77FDF4EC554962 /* Speech.swift in Sources */,
+				4D89A05ABB0FA1909546EE60 /* Store.swift in Sources */,
+				D6A084E19DD98C4996AF0CF4 /* TutorEngine.swift in Sources */,
+				545E50B27A825BED73520DA1 /* TutorPadApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5DB18E9464F815035F69DEAE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JYM2RUS977;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Sources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tutorpad.TutorPad.JYM2RUS977;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		704A8AA0D491A67628E170BE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9764DD05E5F31C0CB9E17388 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JYM2RUS977;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Sources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tutorpad.TutorPad.JYM2RUS977;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		F1D30659E52827FBA14C74E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1835CDBA62DD288C02052C56 /* Build configuration list for PBXNativeTarget "TutorPad" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5DB18E9464F815035F69DEAE /* Debug */,
+				9764DD05E5F31C0CB9E17388 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3691E475A5BC814AC1275E9C /* Build configuration list for PBXProject "TutorPad" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1D30659E52827FBA14C74E7 /* Debug */,
+				704A8AA0D491A67628E170BE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		04E98E4A1B65D064A93F361A /* XCRemoteSwiftPackageReference "SwiftMath" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mgriebling/SwiftMath";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.7.0;
+			};
+		};
+		5BAC6B67CCCD12074DAC7C44 /* XCRemoteSwiftPackageReference "KeychainAccess" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kishikawakatsumi/KeychainAccess";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.2.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		057D883F27266A1DB90DAA87 /* KeychainAccess */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5BAC6B67CCCD12074DAC7C44 /* XCRemoteSwiftPackageReference "KeychainAccess" */;
+			productName = KeychainAccess;
+		};
+		60B31A963FD1A107A637DF07 /* SwiftMath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04E98E4A1B65D064A93F361A /* XCRemoteSwiftPackageReference "SwiftMath" */;
+			productName = SwiftMath;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C7CDE3D4983D9ABCC7EC5038 /* Project object */;
+}

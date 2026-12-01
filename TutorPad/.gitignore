@@ -1,0 +1,5 @@
+.openrouter-key
+*.xcodeproj/xcuserdata
+build/
+.mistral-key
+.azure-speech

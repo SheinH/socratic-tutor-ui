@@ -1,0 +1,313 @@
+{
+  "topic": "SDLC & Agile (Day 2)",
+  "session": "Day 2",
+  "phase": "assessment",
+  "target": 3,
+  "current": "scrum-roles",
+  "stats": {
+    "asked": 69,
+    "correct": 37
+  },
+  "subskills": [
+    {
+      "id": "sdlc-basics",
+      "name": "What SDLC is & why it matters",
+      "level": 3,
+      "note": "Defends SDLC with scope control and cost of rework"
+    },
+    {
+      "id": "sdlc-stages",
+      "name": "SDLC stages in order",
+      "level": 3,
+      "note": "Sorts activities into stages; Planning ≠ Reqs"
+    },
+    {
+      "id": "waterfall",
+      "name": "Waterfall model",
+      "level": 3,
+      "note": "Explains cascade rework cost; design halves"
+    },
+    {
+      "id": "agile-values",
+      "name": "Agile: purpose & 4 core values",
+      "level": 3,
+      "note": "Understands all 4; recalls only 2 without cues"
+    },
+    {
+      "id": "scrum-roles",
+      "name": "Scrum roles",
+      "level": 3,
+      "note": "SM negotiates, routes real work to the PO",
+      "dueForReview": false
+    },
+    {
+      "id": "agile-components",
+      "name": "Stories, sprints, backlog, board",
+      "level": 3,
+      "note": "Story → backlog → sprint planning (points) → board"
+    },
+    {
+      "id": "scrum-ceremonies",
+      "name": "The 4 Scrum ceremonies",
+      "level": 3,
+      "note": "Names all 4, places issues correctly; recheck"
+    },
+    {
+      "id": "story-points",
+      "name": "Story points & Fibonacci",
+      "level": 3,
+      "note": "Outliers discussed; splits oversized stories"
+    },
+    {
+      "id": "burndown",
+      "name": "Burndown charts",
+      "level": 3,
+      "note": "Review: diagnosed flat-then-cliff line unprompted"
+    },
+    {
+      "id": "agile-vs-waterfall",
+      "name": "Choosing Agile vs Waterfall",
+      "level": 3,
+      "note": "Names Waterfall strengths and Agile's risks"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-27T00:35:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 2,
+      "reason": "Couldn't place per-phase handoff docs after 2 attempts; explained directly"
+    },
+    {
+      "at": "2026-11-27T00:43:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 2,
+      "reason": "Explained per-handoff docs vs a stable Agile team (right after being told)"
+    },
+    {
+      "at": "2026-11-27T00:55:00Z",
+      "subskill": "story-points",
+      "from": 2,
+      "to": 3,
+      "reason": "Review: discuss a low outlier rather than drop it, unprompted"
+    },
+    {
+      "at": "2026-11-27T01:04:00Z",
+      "subskill": "scrum-roles",
+      "from": 2,
+      "to": 2,
+      "reason": "Review: picked Scrum Master to remove impediment unprompted; no how or limits"
+    },
+    {
+      "at": "2026-11-27T01:13:00Z",
+      "subskill": "scrum-roles",
+      "from": 2,
+      "to": 3,
+      "reason": "Review: SM handles a director by negotiating; real work goes to the PO"
+    },
+    {
+      "at": "2026-11-27T01:15:00Z",
+      "subskill": "sdlc-stages",
+      "from": 2,
+      "to": 2,
+      "reason": "Review: listed all 8 stages in order unprompted, without descriptions"
+    },
+    {
+      "at": "2026-11-27T01:16:00Z",
+      "subskill": "sdlc-stages",
+      "from": 2,
+      "to": 2,
+      "reason": "Requirements right; described Planning as a feature roadmap"
+    },
+    {
+      "at": "2026-11-27T01:17:30Z",
+      "subskill": "sdlc-stages",
+      "from": 2,
+      "to": 2,
+      "reason": "Couldn't separate Planning from Requirements after 2 attempts; explained"
+    },
+    {
+      "at": "2026-11-27T01:19:00Z",
+      "subskill": "sdlc-stages",
+      "from": 2,
+      "to": 2,
+      "reason": "Used Planning's scope to reject a payroll add-on (right after being told)"
+    },
+    {
+      "at": "2026-11-27T02:10:00Z",
+      "subskill": "sdlc-basics",
+      "from": 2,
+      "to": 3,
+      "reason": "Defended SDLC to a skeptic: scope control and cheaper than rework"
+    },
+    {
+      "at": "2026-11-27T02:18:00Z",
+      "subskill": "agile-vs-waterfall",
+      "from": 2,
+      "to": 3,
+      "reason": "Rebutted 'Waterfall is obsolete': docs, fixed scope; Agile drift risk"
+    },
+    {
+      "at": "2026-11-27T02:53:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 2,
+      "reason": "Review: listed Planning, Spec, Dev, Test, Maintenance; skipped Design and its halves"
+    },
+    {
+      "at": "2026-11-27T02:55:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 2,
+      "reason": "Guessed Design's halves as requirements/implementation; explained logical vs physical directly"
+    },
+    {
+      "at": "2026-11-27T02:56:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 2,
+      "reason": "Sorted 4 pizza-app decisions into logical/physical correctly (right after being told); no rule given"
+    },
+    {
+      "at": "2026-11-27T02:57:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 2,
+      "reason": "Explained logical survives a tech swap, physical changes (right after being told)"
+    },
+    {
+      "at": "2026-11-27T02:59:00Z",
+      "subskill": "sdlc-stages",
+      "from": 2,
+      "to": 2,
+      "reason": "Review: budget/time/team in Planning right; put feature count and platforms there too"
+    },
+    {
+      "at": "2026-11-27T03:01:00Z",
+      "subskill": "sdlc-stages",
+      "from": 2,
+      "to": 2,
+      "reason": "Stated Planning=business bounds, Requirements=features, Design=how; Planning first to avoid overcommitting"
+    },
+    {
+      "at": "2026-11-27T03:04:00Z",
+      "subskill": "burndown",
+      "from": 3,
+      "to": 3,
+      "reason": "Review: flat-then-cliff line → stale board or last-minute crunch, unprompted"
+    },
+    {
+      "at": "2026-11-27T03:05:00Z",
+      "subskill": "story-points",
+      "from": 3,
+      "to": 3,
+      "reason": "Proposed splitting a 40-point story to track progress, unprompted"
+    },
+    {
+      "at": "2026-11-27T03:06:00Z",
+      "subskill": "agile-values",
+      "from": 3,
+      "to": 3,
+      "reason": "Review: named collaboration-over-contracts; 'over' ≠ no contracts, unprompted"
+    },
+    {
+      "at": "2026-11-27T03:07:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 2,
+      "reason": "Review: recalled logical/physical design unprompted; phase list skipped Verification"
+    },
+    {
+      "at": "2026-11-27T03:08:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 2,
+      "reason": "Placed testing between Implementation and Maintenance when prompted"
+    },
+    {
+      "at": "2026-11-27T03:10:00Z",
+      "subskill": "waterfall",
+      "from": 2,
+      "to": 3,
+      "reason": "Traced a late requirement fix back up the cascade; handoffs across teams make it costly"
+    },
+    {
+      "at": "2026-11-27T03:11:00Z",
+      "subskill": "sdlc-stages",
+      "from": 2,
+      "to": 3,
+      "reason": "Sorted 5 activities into Planning, Requirements, Design, Document, Deploy unprompted"
+    },
+    {
+      "at": "2026-11-27T03:12:00Z",
+      "subskill": "sdlc-basics",
+      "from": 3,
+      "to": 3,
+      "reason": "Assessment 1/11 passed: repeatable process; scope control, clear goals"
+    },
+    {
+      "at": "2026-11-27T03:13:00Z",
+      "subskill": "sdlc-stages",
+      "from": 3,
+      "to": 3,
+      "reason": "Assessment 2/11: all 8 stages in order; descriptions skipped, re-asked"
+    },
+    {
+      "at": "2026-11-27T03:15:00Z",
+      "subskill": "sdlc-stages",
+      "from": 3,
+      "to": 3,
+      "reason": "Assessment 2/11 passed: described all 8 stages correctly"
+    },
+    {
+      "at": "2026-11-27T03:16:00Z",
+      "subskill": "waterfall",
+      "from": 3,
+      "to": 3,
+      "reason": "Assessment 3/11 passed: fixed-requirements assumption; shifting startup market breaks it"
+    },
+    {
+      "at": "2026-11-27T03:17:00Z",
+      "subskill": "agile-values",
+      "from": 3,
+      "to": 3,
+      "reason": "Assessment 4/11: recalled 2 of 4 values; asked for topic cues for the rest"
+    },
+    {
+      "at": "2026-11-27T03:18:00Z",
+      "subskill": "agile-values",
+      "from": 3,
+      "to": 3,
+      "reason": "Assessment 4/11 passed with help: gave the other 2 values from topic cues, wording loose"
+    }
+  ],
+  "misconceptions": [
+    {
+      "text": "Thinks the Scrum Master tells the dev team what to do",
+      "resolved": true
+    },
+    {
+      "text": "Thinks story points are effort-hours",
+      "resolved": true
+    },
+    {
+      "text": "Thinks a plan alone is enough to start coding (skips requirements/design)",
+      "resolved": true
+    },
+    {
+      "text": "A wide spread of estimates can be fixed by rounding or averaging",
+      "resolved": true
+    },
+    {
+      "text": "Thinks Planning chooses the feature set (that's Requirements)",
+      "resolved": true
+    },
+    {
+      "text": "Leaves Design out of Waterfall: goes from specification straight to code",
+      "resolved": true
+    }
+  ],
+  "updatedAt": "2026-11-27T03:17:52.850Z"
+}

@@ -1,0 +1,385 @@
+{
+  "topic": "JDBC: statements & SQL injection",
+  "session": "Lesson 2",
+  "phase": "teaching",
+  "target": 4,
+  "current": "prepared-params",
+  "stats": {
+    "asked": 48,
+    "correct": 26
+  },
+  "subskills": [
+    {
+      "id": "jdbc-basics",
+      "name": "What JDBC is, steps & drivers",
+      "level": 3,
+      "dueForReview": false,
+      "note": "Traced typo to server + swap layers using call chain"
+    },
+    {
+      "id": "connections",
+      "name": "Connections, URLs & transactions",
+      "level": 3,
+      "dueForReview": true,
+      "note": "Skipped TWR trap in code review; transfer review pending"
+    },
+    {
+      "id": "statements",
+      "name": "Statement / Prepared / Callable",
+      "level": 4,
+      "dueForReview": false,
+      "note": "Unaided review: injection, setInt(0), executeQuery on DELETE"
+    },
+    {
+      "id": "resultset",
+      "name": "ResultSet & the cursor",
+      "level": 4,
+      "dueForReview": false,
+      "note": "Unaided: get before next() bug; knew 1-based columns are fine"
+    },
+    {
+      "id": "resultset-navigation",
+      "name": "Navigating ResultSet rows",
+      "level": 3,
+      "dueForReview": false,
+      "note": "Unaided review: isBeforeFirst, relative(-2), absolute(11) right"
+    },
+    {
+      "id": "connection-factory",
+      "name": "ConnectionFactory utility class",
+      "level": 4,
+      "dueForReview": false,
+      "note": "Unaided: rejected 'share one connection' trap"
+    },
+    {
+      "id": "dao",
+      "name": "DAO pattern",
+      "level": 4,
+      "dueForReview": false,
+      "note": "Unaided review of a DAO: all 5 bugs, 0 traps; honest boolean fix"
+    },
+    {
+      "id": "prepared-params",
+      "name": "PreparedStatement params & reuse",
+      "level": 1,
+      "dueForReview": false,
+      "note": "Positional binding right; ? for table name; reuse → NULL"
+    },
+    {
+      "id": "properties-config",
+      "name": "Properties files & env vars",
+      "level": 1,
+      "dueForReview": false,
+      "note": "Saw URL = \"dbUrl\"; env-var lookup (getenv) new"
+    },
+    {
+      "id": "sql-injection",
+      "name": "How SQL injection works",
+      "level": 2,
+      "dueForReview": false,
+      "note": "Traced login bypass; AND-before-OR left implicit"
+    },
+    {
+      "id": "injection-defense",
+      "name": "Defending against injection",
+      "level": 1,
+      "dueForReview": false,
+      "note": "Knows not to concatenate; no whitelist idea yet"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-29T03:22:30Z",
+      "subskill": "connections",
+      "from": 3,
+      "to": 3,
+      "reason": "Partial: reverse close order + reason right; said failed conn closes"
+    },
+    {
+      "at": "2026-11-29T03:23:00Z",
+      "subskill": "connections",
+      "from": 3,
+      "to": 3,
+      "reason": "Correct after narrowing: throwing getConnection assigns nothing"
+    },
+    {
+      "at": "2026-11-29T03:24:00Z",
+      "subskill": "resultset",
+      "from": 2,
+      "to": 1,
+      "reason": "Failed review: said all 4 names print; getString(0) = first col"
+    },
+    {
+      "at": "2026-11-29T03:26:00Z",
+      "subskill": "resultset",
+      "from": 1,
+      "to": 1,
+      "reason": "Partial: full 7-step trace right; still said index 0; explained"
+    },
+    {
+      "at": "2026-11-29T03:27:00Z",
+      "subskill": "resultset",
+      "from": 1,
+      "to": 2,
+      "reason": "All 5 getters right incl. index 4 throws (right after being told)"
+    },
+    {
+      "at": "2026-11-29T03:28:00Z",
+      "subskill": "jdbc-basics",
+      "from": 1,
+      "to": 2,
+      "reason": "Review passed: API vs driver, step order, DB-swap changes"
+    },
+    {
+      "at": "2026-11-29T03:42:00Z",
+      "subskill": "connection-factory",
+      "from": 0,
+      "to": 1,
+      "reason": "Partial: 3/4 problems, missed duplication; env-var fix, no central class"
+    },
+    {
+      "at": "2026-11-29T03:44:00Z",
+      "subskill": "connection-factory",
+      "from": 1,
+      "to": 1,
+      "reason": "Correct when narrowed: duplication; proposed shared utility method"
+    },
+    {
+      "at": "2026-11-29T03:46:00Z",
+      "subskill": "connection-factory",
+      "from": 1,
+      "to": 1,
+      "reason": "Partial: private ctor + load once right; said 300 calls = 1 connection"
+    },
+    {
+      "at": "2026-11-29T03:47:00Z",
+      "subskill": "connection-factory",
+      "from": 1,
+      "to": 2,
+      "reason": "Self-corrected on seeing code: each getConnection() opens new conn"
+    },
+    {
+      "at": "2026-11-29T03:48:00Z",
+      "subskill": "connection-factory",
+      "from": 2,
+      "to": 3,
+      "reason": "Spotted null-return causes NPE past catch; chose rethrow design"
+    },
+    {
+      "at": "2026-11-30T19:49:00Z",
+      "subskill": "dao",
+      "from": 0,
+      "to": 1,
+      "reason": "Placed all 6 pieces right; swap = one new line (just taught)"
+    },
+    {
+      "at": "2026-11-30T19:51:30Z",
+      "subskill": "dao",
+      "from": 1,
+      "to": 2,
+      "reason": "Chose fake DAO for tests; explained interface substitution unaided"
+    },
+    {
+      "at": "2026-11-30T19:54:40Z",
+      "subskill": "dao",
+      "from": 2,
+      "to": 3,
+      "reason": "All 5 CRUD methods: right execute call and return mapping"
+    },
+    {
+      "at": "2026-11-30T20:00:10Z",
+      "subskill": "resultset-navigation",
+      "from": 0,
+      "to": 1,
+      "reason": "Traced 6 scroll calls right right after lesson; previous() = false"
+    },
+    {
+      "at": "2026-11-30T20:01:50Z",
+      "subskill": "resultset-navigation",
+      "from": 1,
+      "to": 1,
+      "reason": "Partial: reverse loop + absolute(7) right; said last() works forward-only"
+    },
+    {
+      "at": "2026-11-30T20:03:10Z",
+      "subskill": "resultset-navigation",
+      "from": 1,
+      "to": 2,
+      "reason": "Narrowed: forward-only allows only next()/getters; reasoned why"
+    },
+    {
+      "at": "2026-11-30T20:04:40Z",
+      "subskill": "jdbc-basics",
+      "from": 2,
+      "to": 2,
+      "reason": "Partial review: interface/class grid right; skipped driver's Java impl"
+    },
+    {
+      "at": "2026-11-30T20:07:10Z",
+      "subskill": "jdbc-basics",
+      "from": 2,
+      "to": 2,
+      "reason": "Narrowed: ConnectionImpl from connector jar; asked for chain diagram"
+    },
+    {
+      "at": "2026-11-30T20:41:30Z",
+      "subskill": "jdbc-basics",
+      "from": 2,
+      "to": 3,
+      "reason": "Typo caught by server as SQLException; swap = driver + server"
+    },
+    {
+      "at": "2026-11-30T20:43:40Z",
+      "subskill": "resultset",
+      "from": 2,
+      "to": 3,
+      "reason": "Review unaided: Bob+Dee printed, count 3, getString(2) = 2nd col"
+    },
+    {
+      "at": "2026-11-30T20:45:10Z",
+      "subskill": "resultset-navigation",
+      "from": 2,
+      "to": 3,
+      "reason": "Review unaided: isBeforeFirst true, Bob, isLast false, absolute(11)"
+    },
+    {
+      "at": "2026-11-30T22:41:50Z",
+      "subskill": "dao",
+      "from": 3,
+      "to": 4,
+      "reason": "Unaided code review: all 5 bugs, 0 of 3 traps; rows > 0 fix"
+    },
+    {
+      "at": "2026-11-30T22:41:50Z",
+      "subskill": "statements",
+      "from": 3,
+      "to": 4,
+      "reason": "Unaided: injection, setInt(0), executeQuery on DELETE spotted"
+    },
+    {
+      "at": "2026-11-30T22:41:50Z",
+      "subskill": "resultset",
+      "from": 3,
+      "to": 4,
+      "reason": "Unaided: get before next() bug; rejected 0-based column trap"
+    },
+    {
+      "at": "2026-11-30T22:41:50Z",
+      "subskill": "connection-factory",
+      "from": 3,
+      "to": 4,
+      "reason": "Unaided: rejected 'share one connection' trap in review"
+    },
+    {
+      "at": "2026-12-01T01:25:00Z",
+      "subskill": "sql-injection",
+      "from": 0,
+      "to": 2,
+      "reason": "Diagnostic: wrote injected SQL, picked 'first member' outcome"
+    },
+    {
+      "at": "2026-12-01T01:29:00Z",
+      "subskill": "prepared-params",
+      "from": 0,
+      "to": 1,
+      "reason": "Diagnostic: setter order cases right; ? for table name; reuse = NULL"
+    },
+    {
+      "at": "2026-12-01T01:29:00Z",
+      "subskill": "injection-defense",
+      "from": 0,
+      "to": 1,
+      "reason": "Diagnostic: 'never append input'; no whitelist, no why-not-?"
+    },
+    {
+      "at": "2026-12-01T01:32:00Z",
+      "subskill": "properties-config",
+      "from": 0,
+      "to": 1,
+      "reason": "Diagnostic: URL = \"dbUrl\" right; fix wrong (no getenv); learner new to notes"
+    }
+  ],
+  "misconceptions": [
+    {
+      "text": "Thinks a new ResultSet's cursor is already on the first row",
+      "subskill": "resultset",
+      "resolved": true
+    },
+    {
+      "text": "Expected getString to return all rows as a list",
+      "subskill": "resultset",
+      "resolved": true
+    },
+    {
+      "text": "Called a prepared statement a 'stored routine'",
+      "subskill": "statements",
+      "resolved": false
+    },
+    {
+      "text": "Thinks JDBC wraps statements in one transaction by default",
+      "subskill": "connections",
+      "resolved": true
+    },
+    {
+      "text": "Blamed repeated queries/DB load instead of unclosed connections",
+      "subskill": "connections",
+      "resolved": true
+    },
+    {
+      "text": "Thinks try-with-resources doesn't call close() unless you write it",
+      "subskill": "connections",
+      "resolved": true
+    },
+    {
+      "text": "Expects the line after a throwing call to still run",
+      "subskill": "connections",
+      "resolved": true
+    },
+    {
+      "text": "Thinks any object created inside a try block gets closed",
+      "subskill": "connections",
+      "resolved": true
+    },
+    {
+      "text": "Thinks a resource whose creation threw still gets close() called",
+      "subskill": "connections",
+      "resolved": true
+    },
+    {
+      "text": "Overlooked that every rs.next() call moves the cursor",
+      "subskill": "resultset",
+      "resolved": true
+    },
+    {
+      "text": "Thinks ResultSet column indexes start at 0",
+      "subskill": "resultset",
+      "resolved": true
+    },
+    {
+      "text": "Thinks a singleton factory hands out a single shared connection",
+      "subskill": "connection-factory",
+      "resolved": true
+    },
+    {
+      "text": "Thinks a default ResultSet can scroll (last() works)",
+      "subskill": "resultset-navigation",
+      "resolved": true
+    },
+    {
+      "text": "Skips the driver's Java classes: thinks calls go straight to DB code",
+      "subskill": "jdbc-basics",
+      "resolved": true
+    },
+    {
+      "text": "Thinks a ? placeholder can stand for a table name",
+      "subskill": "prepared-params",
+      "resolved": false
+    },
+    {
+      "text": "Thinks parameters reset (to NULL) after each execute",
+      "subskill": "prepared-params",
+      "resolved": false
+    }
+  ],
+  "updatedAt": "2026-12-01T01:32:20.006Z"
+}

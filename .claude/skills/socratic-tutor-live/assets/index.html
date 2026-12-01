@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tutor</title>
+<style>
+  :root {
+    --bg: #f2f2f7;            /* systemGroupedBackground */
+    --card: #ffffff;          /* secondarySystemGroupedBackground */
+    --fill: rgba(120,120,128,.16);
+    --fill-2: rgba(120,120,128,.08);
+    --sep: rgba(60,60,67,.18);
+    --label: #000000;
+    --label-2: rgba(60,60,67,.6);
+    --label-3: rgba(60,60,67,.3);
+    --blue: #007aff; --green: #34c759; --orange: #ff9500;
+    --red: #ff3b30; --purple: #af52de; --teal: #30b0c7; --indigo: #5856d6;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --card: #1c1c1e;
+      --fill: rgba(120,120,128,.36); --fill-2: rgba(120,120,128,.18);
+      --sep: rgba(84,84,88,.6);
+      --label: #ffffff; --label-2: rgba(235,235,245,.6); --label-3: rgba(235,235,245,.3);
+      --blue: #0a84ff; --green: #30d158; --orange: #ff9f0a;
+      --red: #ff453a; --purple: #bf5af2; --teal: #40c8e0; --indigo: #5e5ce6;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0; background: var(--bg); color: var(--label);
+    font: 17px/1.29 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    letter-spacing: -0.41px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 48px; }
+
+  /* Navigation bar */
+  .nav {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: .5px solid transparent; transition: border-color .2s;
+  }
+  .nav.scrolled { border-bottom-color: var(--sep); }
+  .nav-inner { max-width: 760px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .nav-title { font-weight: 600; font-size: 17px; flex: 1; opacity: 0; transition: opacity .2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav.scrolled .nav-title { opacity: 1; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--label-2); letter-spacing: -0.08px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 var(--green); animation: pulse 2s infinite; }
+  .live.stale .dot { background: var(--label-3); animation: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 60%, transparent); } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+  /* Large title */
+  header.hero { padding: 4px 0 18px; }
+  .eyebrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .pill { font-size: 12px; font-weight: 600; letter-spacing: 0; padding: 3px 9px; border-radius: 999px; background: var(--fill-2); color: var(--label-2); text-transform: uppercase; }
+  .pill.phase { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); }
+  h1 { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: .37px; margin: 0; }
+
+  /* Summary */
+  .summary { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; background: var(--card); border-radius: var(--radius); padding: 18px 20px; }
+  .ring { position: relative; width: 104px; height: 104px; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring .track { stroke: var(--fill); }
+  .ring .bar { stroke: var(--blue); transition: stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1); }
+  .ring .target-tick { stroke: var(--label-2); }
+  .ring-label { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .ring-label b { font-size: 28px; font-weight: 700; letter-spacing: .36px; font-variant-numeric: tabular-nums; display: block; line-height: 1; }
+  .ring-label span { font-size: 12px; color: var(--label-2); letter-spacing: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .stat { padding: 2px 0; }
+  .stat .v { font-size: 22px; font-weight: 700; letter-spacing: .35px; font-variant-numeric: tabular-nums; }
+  .stat .k { font-size: 13px; color: var(--label-2); letter-spacing: -0.08px; }
+
+  /* Section headers (inset grouped) */
+  .section { margin-top: 28px; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; padding: 0 16px 7px; }
+  .section-head h2 { margin: 0; font-size: 13px; font-weight: 400; text-transform: uppercase; color: var(--label-2); letter-spacing: -0.08px; }
+  .section-foot { padding: 7px 16px 0; font-size: 13px; color: var(--label-2); letter-spacing: -0.08px; }
+
+  /* Segmented control */
+  .seg { display: inline-grid; grid-auto-flow: column; background: var(--fill-2); border-radius: 9px; padding: 2px; }
+  .seg button { all: unset; cursor: pointer; font-size: 13px; font-weight: 500; padding: 3px 14px; border-radius: 7px; color: var(--label); letter-spacing: -0.08px; }
+  .seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); }
+  @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { background: #636366; } }
+
+  /* Grouped list */
+  .list { background: var(--card); border-radius: var(--radius); overflow: hidden; }
+  .row { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 11px 16px; position: relative; min-height: 56px; }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 56px; right: 0; border-top: .5px solid var(--sep); }
+  .row.current { background: color-mix(in srgb, var(--blue) 8%, transparent); }
+  .row.flash-up { animation: flashUp 1.6s ease-out; }
+  .row.flash-down { animation: flashDown 1.6s ease-out; }
+  @keyframes flashUp { 0%,30% { background: color-mix(in srgb, var(--green) 22%, transparent); } }
+  @keyframes flashDown { 0%,30% { background: color-mix(in srgb, var(--red) 18%, transparent); } }
+  .idx { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #fff; background: var(--label-3); font-variant-numeric: tabular-nums; }
+  .row-main { min-width: 0; }
+  .row-title { font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .row-title .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; letter-spacing: .06px; white-space: nowrap; }
+  .tag.focus { background: var(--blue); color: #fff; }
+  .tag.review { background: color-mix(in srgb, var(--orange) 18%, transparent); color: var(--orange); }
+  .tag.done { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+  .row-sub { font-size: 13px; color: var(--label-2); margin-top: 3px; letter-spacing: -0.08px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meter { display: flex; align-items: center; gap: 10px; }
+  .segs { display: grid; grid-template-columns: repeat(5, 14px); gap: 3px; }
+  .segs i { height: 6px; border-radius: 3px; background: var(--fill); position: relative; transition: background .5s; }
+  .segs i.on { background: var(--c, var(--blue)); }
+  .segs i.target::after { content: ""; position: absolute; right: -2.5px; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--label-2); }
+  .lvl { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--label-2); min-width: 28px; text-align: right; }
+
+  /* Question card */
+  .card { background: var(--card); border-radius: var(--radius); padding: 16px; }
+  .q-kind { font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--purple); letter-spacing: 0; }
+  .q-text { font-size: 20px; line-height: 25px; letter-spacing: .38px; margin-top: 6px; font-weight: 500; }
+  .q-for { font-size: 13px; color: var(--label-2); margin-top: 10px; }
+  .empty { color: var(--label-2); font-size: 15px; }
+
+  /* Activity */
+  .act { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 10px 16px; position: relative; }
+  .act + .act::before { content: ""; position: absolute; top: 0; left: 56px; right: 0; border-top: .5px solid var(--sep); }
+  .chev { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #fff; }
+  .chev.up { background: var(--green); } .chev.down { background: var(--red); } .chev.note { background: var(--indigo); }
+  .act .t { font-size: 15px; }
+  .act .r { font-size: 13px; color: var(--label-2); margin-top: 2px; }
+  .act time { font-size: 13px; color: var(--label-3); white-space: nowrap; }
+
+  .misc li { padding: 10px 16px 10px 40px; position: relative; font-size: 15px; list-style: none; }
+  .misc li::before { content: "!"; position: absolute; left: 14px; top: 11px; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .misc li + li { border-top: .5px solid var(--sep); }
+  .misc ul { margin: 0; padding: 0; }
+  .misc li.fixed { color: var(--label-2); text-decoration: line-through; }
+  .misc li.fixed::before { content: "✓"; background: var(--green); }
+
+  /* Legend */
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; }
+  .legend div { padding: 9px 16px; font-size: 13px; color: var(--label-2); display: flex; gap: 10px; border-top: .5px solid var(--sep); }
+  .legend b { color: var(--label); font-variant-numeric: tabular-nums; width: 10px; }
+
+  pre.ascii { margin: 0; padding: 16px; font: 13px/1.45 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0; overflow-x: auto; white-space: pre; }
+
+  .waiting { text-align: center; padding: 80px 20px; color: var(--label-2); }
+  .waiting h1 { color: var(--label); margin-bottom: 8px; }
+
+  @media (max-width: 520px) {
+    .summary { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .segs { grid-template-columns: repeat(5, 9px); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-title" id="navTitle">Tutor</div>
+    <div class="live" id="live"><span class="dot"></span><span id="liveText">Connecting…</span></div>
+  </div>
+</nav>
+<main class="wrap" id="app">
+  <div class="waiting"><h1>Waiting for a session</h1><p>Start tutoring and this page fills in as you go.</p></div>
+</main>
+
+<script>
+(() => {
+    const POLL_MS = 1500;
+  const LEVELS = ['Unaware', 'Heard of it', 'Can follow along', 'Can do with help', 'Independent', 'Can teach it'];
+  const PHASES = { diagnostic: 'Diagnostic', teaching: 'Teaching', review: 'Spaced review', assessment: 'Final assessment', complete: 'Complete' };
+  const levelColor = l => l >= 5 ? 'var(--purple)' : l >= 4 ? 'var(--green)' : l >= 3 ? 'var(--teal)' : l >= 2 ? 'var(--blue)' : 'var(--orange)';
+  let lastRaw = '', prevLevels = {}, view = localStorage.getItem('tutor.view') || 'cards', lastUpdate = null, state = null;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ago = iso => {
+    if (!iso) return '';
+    const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 10) return 'just now';
+    if (s < 60) return Math.floor(s) + 's ago';
+    if (s < 3600) return Math.floor(s / 60) + 'm ago';
+    if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+    return new Date(iso).toLocaleDateString();
+  };
+
+  function ascii(st) {
+    const sk = st.subskills, n = sk.length, sum = sk.reduce((a, s) => a + s.level, 0);
+    const pct = n ? Math.round(sum / (n * 5) * 100) : 0;
+    const bar = (v, w) => '█'.repeat(v) + '░'.repeat(w - v);
+    const atTarget = sk.filter(s => s.level >= st.target).length;
+    const head = `Topic: ${st.topic}${st.session ? ` (${st.session})` : ''}`;
+    const right = `overall: ${bar(Math.round(pct / 10), 10)} ${pct}%   target: ${st.target}/5`;
+    const width = Math.max(79, head.length + right.length + 4);
+    const line = '-'.repeat(width);
+    const nameW = Math.max(28, ...sk.map((s, i) => `${i + 1}. ${s.name}`.length + 2));
+    const rows = sk.map((s, i) => {
+      let mark = '';
+      if (s.id === st.current) mark = '  <- current focus';
+      else if (s.level >= 5) mark = '  * can teach';
+      else if (s.level >= 4) mark = '  * independent';
+      return `${`${i + 1}. ${s.name}`.padEnd(nameW)}[${bar(s.level * 2, 10)}]  ${s.level}/5${mark}`;
+    });
+    return [head.padEnd(width - right.length) + right, line, ...rows, line, `${atTarget}/${n} at target`].join('\n');
+  }
+
+  function render(st, changed) {
+    const sk = st.subskills || [], n = sk.length;
+    const target = st.target ?? 4;
+    const sum = sk.reduce((a, s) => a + (s.level || 0), 0);
+    const pct = n ? Math.round(sum / (n * 5) * 100) : 0;
+    const atTarget = sk.filter(s => s.level >= target).length;
+    const targetPct = target / 5;
+    const C = 2 * Math.PI * 44;
+    const q = st.question;
+    const curName = (sk.find(s => s.id === st.current) || {}).name;
+    const log = (st.log || []).slice().reverse().slice(0, 8);
+    const misc = st.misconceptions || [];
+    const asked = st.stats?.asked ?? 0, correct = st.stats?.correct ?? 0;
+
+    document.title = `${st.topic} · Tutor`;
+    document.getElementById('navTitle').textContent = st.topic;
+
+    const rows = sk.map((s, i) => {
+      const isCur = s.id === st.current;
+      const tags = [];
+      if (isCur) tags.push('<span class="tag focus">Focus</span>');
+      if (s.dueForReview) tags.push('<span class="tag review">Review due</span>');
+      if (s.level >= target && !isCur) tags.push('<span class="tag done">At target</span>');
+      const segs = Array.from({ length: 5 }, (_, k) =>
+        `<i class="${k < s.level ? 'on' : ''} ${k === target - 1 ? 'target' : ''}"></i>`).join('');
+      const flash = changed[s.id] > 0 ? 'flash-up' : changed[s.id] < 0 ? 'flash-down' : '';
+      return `<div class="row ${isCur ? 'current' : ''} ${flash}" style="--c:${levelColor(s.level)}">
+        <div class="idx" style="background:${levelColor(s.level)}">${i + 1}</div>
+        <div class="row-main">
+          <div class="row-title"><span class="name">${esc(s.name)}</span>${tags.join('')}</div>
+          <div class="row-sub">${esc(s.note || LEVELS[s.level] || '')}</div>
+        </div>
+        <div class="meter" aria-label="Level ${s.level} of 5"><div class="segs">${segs}</div><span class="lvl">${s.level}/5</span></div>
+      </div>`;
+    }).join('');
+
+    const acts = log.map(e => {
+      const kind = e.to > e.from ? 'up' : e.to < e.from ? 'down' : 'note';
+      const glyph = kind === 'up' ? '↑' : kind === 'down' ? '↓' : '•';
+      const name = (sk.find(s => s.id === e.subskill) || {}).name || e.subskill || '';
+      const title = kind === 'note' ? esc(name) : `${esc(name)} <span style="color:var(--label-2)">${e.from} → ${e.to}</span>`;
+      return `<div class="act"><div class="chev ${kind}">${glyph}</div>
+        <div><div class="t">${title}</div>${e.reason ? `<div class="r">${esc(e.reason)}</div>` : ''}</div>
+        <time>${ago(e.at)}</time></div>`;
+    }).join('');
+
+    const miscHtml = misc.map(m => typeof m === 'string'
+      ? `<li>${esc(m)}</li>`
+      : `<li class="${m.resolved ? 'fixed' : ''}">${esc(m.text)}</li>`).join('');
+
+    document.getElementById('app').innerHTML = `
+      <header class="hero">
+        <div class="eyebrow">
+          <span class="pill phase">${esc(PHASES[st.phase] || st.phase || 'Session')}</span>
+          ${st.session ? `<span class="pill">${esc(st.session)}</span>` : ''}
+        </div>
+        <h1>${esc(st.topic)}</h1>
+      </header>
+
+      <section class="summary" aria-label="Overall progress">
+        <div class="ring">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle class="track" cx="52" cy="52" r="44" fill="none" stroke-width="10"/>
+            <circle class="bar" cx="52" cy="52" r="44" fill="none" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}"/>
+            <line class="target-tick" stroke-width="2" stroke-linecap="round"
+              x1="${52 + 36 * Math.cos(targetPct * 2 * Math.PI)}" y1="${52 + 36 * Math.sin(targetPct * 2 * Math.PI)}"
+              x2="${52 + 52 * Math.cos(targetPct * 2 * Math.PI)}" y2="${52 + 52 * Math.sin(targetPct * 2 * Math.PI)}"/>
+          </svg>
+          <div class="ring-label"><div><b>${pct}%</b><span>overall</span></div></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v">${atTarget}<span style="color:var(--label-3)">/${n}</span></div><div class="k">At target</div></div>
+          <div class="stat"><div class="v">${target}/5</div><div class="k">Target level</div></div>
+          <div class="stat"><div class="v">${asked ? Math.round(correct / asked * 100) + '%' : '—'}</div><div class="k">${correct}/${asked} correct</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Now asking</h2></div>
+        <div class="card">
+          ${q && q.text ? `<div class="q-kind">${esc(q.kind || 'Question')}</div>
+            <div class="q-text">${esc(q.text)}</div>
+            ${curName ? `<div class="q-for">For: ${esc(curName)}</div>` : ''}`
+          : `<div class="empty">No open question.</div>`}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Skill map</h2>
+          <div class="seg" role="group" aria-label="View">
+            <button data-v="cards" aria-pressed="${view === 'cards'}">List</button>
+            <button data-v="ascii" aria-pressed="${view === 'ascii'}">Text</button>
+          </div>
+        </div>
+        <div class="list">${view === 'ascii' ? `<pre class="ascii">${esc(ascii({ ...st, target }))}</pre>` : rows}</div>
+        <div class="section-foot">Tick on each bar marks the target level. Levels go up only after two separate correct checks.</div>
+      </section>
+
+      ${acts ? `<section class="section"><div class="section-head"><h2>Recent changes</h2></div><div class="list">${acts}</div></section>` : ''}
+
+      ${miscHtml ? `<section class="section misc"><div class="section-head"><h2>Misconceptions to fix</h2></div><div class="list"><ul>${miscHtml}</ul></div></section>` : ''}
+
+      <section class="section">
+        <div class="section-head"><h2>Levels</h2></div>
+        <div class="list legend">${LEVELS.map((l, i) => `<div><b>${i}</b>${l}</div>`).join('')}</div>
+      </section>`;
+
+    document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+      view = b.dataset.v; localStorage.setItem('tutor.view', view); render(state, {});
+    });
+  }
+
+  function apply(st) {
+    const raw = JSON.stringify(st);
+    if (raw === lastRaw) return;
+    lastRaw = raw; state = st; lastUpdate = st.updatedAt || new Date().toISOString();
+    const changed = {};
+    (st.subskills || []).forEach(s => {
+      if (s.id in prevLevels && prevLevels[s.id] !== s.level) changed[s.id] = s.level - prevLevels[s.id];
+      prevLevels[s.id] = s.level;
+    });
+    render(st, changed);
+  }
+
+  async function poll() {
+    try {
+      const r = await fetch(`state.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      apply(await r.json()); tick(true);
+    } catch { tick(false); }
+  }
+  function tick(ok) {
+    const live = document.getElementById('live'), txt = document.getElementById('liveText');
+    live.classList.toggle('stale', !ok);
+    txt.textContent = !ok ? 'Offline' : lastUpdate ? `Live · updated ${ago(lastUpdate)}` : 'Live · waiting';
+  }
+  addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', scrollY > 40), { passive: true });
+  poll(); setInterval(poll, POLL_MS);
+})();
+</script>
+</body>
+</html>

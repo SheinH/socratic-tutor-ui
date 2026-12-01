@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<!-- The equation editor sheet: a MathLive field with its on-screen math keyboard.
+     Everything loads from the app bundle; nothing comes from the internet. -->
+<style>
+  :root { color-scheme: light dark;
+          /* Clear of the sheet's rounded bottom corners. */
+          --keyboard-padding-horizontal: 18px; --keyboard-padding-bottom: 22px; }
+  html, body { margin: 0; height: 100%; background: transparent;
+               font: -apple-system-body; -webkit-user-select: none; }
+  body { padding: 20px 24px; box-sizing: border-box; }
+  math-field {
+    display: block; width: 100%; box-sizing: border-box;
+    font-size: 34px; padding: 14px 16px; border-radius: 18px;
+    border: 1px solid rgba(128,128,128,.3);
+    background: rgba(128,128,128,.08);
+    --caret-color: #0a84ff; --selection-background-color: rgba(10,132,255,.25);
+    --contains-highlight-background-color: transparent;
+    outline: none;
+  }
+  math-field::part(menu-toggle) { display: none; }
+  math-field::part(virtual-keyboard-toggle) { display: none; }
+</style>
+<script src="mathlive.min.js"></script>
+</head>
+<body>
+<math-field id="mf" math-virtual-keyboard-policy="manual"></math-field>
+<script>
+  MathfieldElement.fontsDirectory = "fonts/";
+  MathfieldElement.soundsDirectory = null;
+  MathfieldElement.keypressSound = null;
+  MathfieldElement.plonkSound = null;
+
+  const mf = document.getElementById("mf");
+  mf.smartFence = true;
+
+  // Called by the app.
+  window.tutor = {
+    start(latex) {
+      mf.value = latex || "";
+      mf.focus();
+      mathVirtualKeyboard.show({ animate: false });
+    },
+    value() { return mf.getValue("latex-expanded").trim(); },
+  };
+
+  // The keyboard stays up: it is the whole point of this sheet.
+  mf.addEventListener("focusout", () => setTimeout(() => {
+    mf.focus(); mathVirtualKeyboard.show({ animate: false });
+  }, 0));
+  mf.addEventListener("input", () =>
+    window.webkit?.messageHandlers?.mathChanged?.postMessage(mf.value.trim().length > 0));
+</script>
+</body>
+</html>

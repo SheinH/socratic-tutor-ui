@@ -1,0 +1,13 @@
+.DS_Store
+# secrets
+.openrouter-key
+.mistral-key
+.azure-speech
+*.key
+.env
+# build output
+build/
+.build/
+DerivedData/
+*.app/
+xcuserdata/
